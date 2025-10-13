@@ -2,10 +2,11 @@
 
 import { Modal } from '@/components/ui/Modal'
 import useSWR from 'swr'
+import type { Item, AuditLog } from '@/types'
 
 interface AuditLogModalProps {
   isOpen: boolean
-  item: any
+  item: Item
   onClose: () => void
 }
 
@@ -18,7 +19,7 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
   )
 
   const getActionLabel = (action: string) => {
-    const labels: any = {
+    const labels: Record<string, string> = {
       created: '✨ Created',
       updated: '✏️ Updated',
       quantity_added: '📈 Stock Added',
@@ -28,7 +29,7 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
     return labels[action] || action
   }
 
-  const formatDate = (date: string) => {
+  const formatDate = (date: string | Date) => {
     return new Date(date).toLocaleString('en-US', {
       month: 'short',
       day: 'numeric',
@@ -50,7 +51,7 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
         </div>
       ) : (
         <div className="space-y-3">
-          {logs.map((log: any) => (
+          {logs.map((log: AuditLog) => (
             <div
               key={log._id}
               className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700"
@@ -73,23 +74,28 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
                   <>
                     <p>
                       Quantity: {log.previousQuantity} → {log.newQuantity} {item.unit}
-                      <span className={`ml-2 font-semibold ${log.delta > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                        ({log.delta > 0 ? '+' : ''}{log.delta})
-                      </span>
+                      {log.delta !== undefined && (
+                        <span className={`ml-2 font-semibold ${log.delta > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          ({log.delta > 0 ? '+' : ''}{log.delta})
+                        </span>
+                      )}
                     </p>
                     {log.notes && (
                       <p className="italic">Note: {log.notes}</p>
                     )}
                   </>
-                ) : log.action === 'updated' && log.changes ? (
-                  <div className="mt-2">
+                ) : log.changes && Object.keys(log.changes).length > 0 ? (
+                  <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                     <p className="font-medium mb-1">Changes:</p>
                     <ul className="list-disc list-inside space-y-1">
-                      {Object.entries(log.changes).map(([key, value]: [string, any]) => (
-                        <li key={key}>
-                          <span className="capitalize">{key}</span>: {value.from} → {value.to}
-                        </li>
-                      ))}
+                      {Object.entries(log.changes).map(([key, value]) => {
+                        const changeValue = value as { from: unknown; to: unknown }
+                        return (
+                          <li key={key}>
+                            <span className="capitalize">{key}</span>: {String(changeValue.from)} → {String(changeValue.to)}
+                          </li>
+                        )
+                      })}
                     </ul>
                   </div>
                 ) : log.action === 'created' && log.newQuantity !== undefined ? (

@@ -11,15 +11,16 @@ import { AuditLogModal } from './components/AuditLogModal'
 import { DeleteConfirmModal } from './components/DeleteConfirmModal'
 import { UserButton } from '@clerk/nextjs'
 import Link from 'next/link'
+import type { Item } from '@/types'
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
 export function InventoryClient() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
-  const [editingItem, setEditingItem] = useState<any>(null)
-  const [adjustingItem, setAdjustingItem] = useState<any>(null)
-  const [auditItem, setAuditItem] = useState<any>(null)
-  const [deletingItem, setDeletingItem] = useState<any>(null)
+  const [editingItem, setEditingItem] = useState<Item | null>(null)
+  const [adjustingItem, setAdjustingItem] = useState<Item | null>(null)
+  const [auditItem, setAuditItem] = useState<Item | null>(null)
+  const [deletingItem, setDeletingItem] = useState<Item | null>(null)
 
   const [search, setSearch] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
@@ -42,11 +43,11 @@ export function InventoryClient() {
 
   const stats = useMemo(() => {
     const total = items.length
-    const outOfStock = items.filter((item: any) => item.quantity === 0).length
-    const lowStock = items.filter((item: any) =>
+    const outOfStock = items.filter((item: Item) => item.quantity === 0).length
+    const lowStock = items.filter((item: Item) =>
       item.quantity > 0 && item.quantity <= item.reorderThreshold && item.reorderThreshold > 0
     ).length
-    const totalValue = items.reduce((sum: number, item: any) =>
+    const totalValue = items.reduce((sum: number, item: Item) =>
       sum + (item.quantity * item.costPrice), 0
     )
 
@@ -177,7 +178,7 @@ export function InventoryClient() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {items.map((item: any) => (
+            {items.map((item: Item) => (
               <ItemCard
                 key={item._id}
                 item={item}

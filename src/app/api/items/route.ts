@@ -4,6 +4,7 @@ import AuditLog from '@/models/AuditLog'
 import { ItemSchema } from '@/schemas/item'
 import { NextResponse } from 'next/server'
 import { auth, clerkClient } from '@clerk/nextjs/server'
+import type { ItemQuery, SortOptions } from '@/types'
 
 export async function GET(req: Request) {
   try {
@@ -18,7 +19,7 @@ export async function GET(req: Request) {
     const sortBy = searchParams.get('sortBy') || 'createdAt'
     const sortOrder = searchParams.get('sortOrder') || 'desc'
 
-    let query: any = {}
+    const query: ItemQuery = {}
     
     if (search) {
       query.name = { $regex: search, $options: 'i' }
@@ -28,12 +29,12 @@ export async function GET(req: Request) {
       query.category = category
     }
 
-    const sortOptions: any = {}
+    const sortOptions: SortOptions = {}
     sortOptions[sortBy] = sortOrder === 'asc' ? 1 : -1
 
     const items = await Item.find(query).sort(sortOptions)
     return NextResponse.json(items)
-  } catch (error: any) {
+  } catch (error) {
     console.error('GET /api/items error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
@@ -70,7 +71,7 @@ export async function POST(req: Request) {
     })
 
     return NextResponse.json(newItem, { status: 201 })
-  } catch (error: any) {
+  } catch (error) {
     console.error('POST /api/items error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }

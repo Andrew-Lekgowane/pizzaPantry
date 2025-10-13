@@ -12,7 +12,7 @@ export async function GET() {
     
     const categories = await Item.distinct('category')
     return NextResponse.json(categories.sort())
-  } catch (error: any) {
+  } catch (error) {
     console.error('GET /api/categories error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }

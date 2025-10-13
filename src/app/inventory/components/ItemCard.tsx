@@ -1,9 +1,10 @@
 'use client'
 
 import { Button } from '@/components/ui/Button'
+import type { Item } from '@/types'
 
 interface ItemCardProps {
-  item: any
+  item: Item
   onEdit: () => void
   onAdjust: () => void
   onViewAudit: () => void

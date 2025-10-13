@@ -3,10 +3,11 @@
 import { useState } from 'react'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
+import type { Item } from '@/types'
 
 interface DeleteConfirmModalProps {
   isOpen: boolean
-  item: any
+  item: Item
   onClose: () => void
   onSuccess: () => void
 }
@@ -31,8 +32,9 @@ export function DeleteConfirmModal({ isOpen, item, onClose, onSuccess }: DeleteC
       }
 
       onSuccess()
-    } catch (error: any) {
-      setError(error.message || 'An error occurred')
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'An error occurred'
+      setError(message)
     } finally {
       setIsDeleting(false)
     }

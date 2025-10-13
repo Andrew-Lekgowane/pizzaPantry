@@ -16,7 +16,7 @@ export async function GET(
     
     const logs = await AuditLog.find({ itemId: id }).sort({ createdAt: -1 }).limit(50)
     return NextResponse.json(logs)
-  } catch (error: any) {
+  } catch (error) {
     console.error('GET /api/items/[id]/audit error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }

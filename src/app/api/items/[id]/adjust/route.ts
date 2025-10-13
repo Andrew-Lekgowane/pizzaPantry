@@ -63,7 +63,7 @@ export async function POST(
     })
 
     return NextResponse.json(item)
-  } catch (error: any) {
+  } catch (error) {
     console.error('POST /api/items/[id]/adjust error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }

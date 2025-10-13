@@ -5,10 +5,11 @@ import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { ItemSchema } from '@/schemas/item'
+import type { Item, FormErrors } from '@/types'
 
 interface ItemFormProps {
   isOpen: boolean
-  item?: any
+  item?: Item
   onClose: () => void
   onSuccess: () => void
 }
@@ -22,7 +23,7 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
     reorderThreshold: '' as string | number,
     costPrice: '' as string | number,
   })
-  const [errors, setErrors] = useState<any>({})
+  const [errors, setErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   useEffect(() => {
@@ -67,10 +68,10 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
       const validationResult = ItemSchema.safeParse(dataToValidate)
       
       if (!validationResult.success) {
-        const errorMap: any = {}
+        const errorMap: FormErrors = {}
         validationResult.error.issues.forEach((issue) => {
           if (issue.path[0]) {
-            errorMap[issue.path[0]] = issue.message
+            errorMap[String(issue.path[0])] = issue.message
           }
         })
         setErrors(errorMap)
@@ -91,9 +92,9 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
 
       if (!res.ok) {
         if (data.error && Array.isArray(data.error)) {
-          const errorMap: any = {}
-          data.error.forEach((err: any) => {
-            if (err.path) {
+          const errorMap: FormErrors = {}
+          data.error.forEach((err: { path?: string[]; message: string }) => {
+            if (err.path && err.path[0]) {
               errorMap[err.path[0]] = err.message
             }
           })
@@ -105,8 +106,9 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
       }
 
       onSuccess()
-    } catch (error: any) {
-      alert(error.message || 'An error occurred')
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'An error occurred'
+      alert(message)
     } finally {
       setIsSubmitting(false)
     }

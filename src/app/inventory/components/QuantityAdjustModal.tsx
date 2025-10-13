@@ -4,10 +4,11 @@ import { useState, useEffect } from 'react'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import type { Item } from '@/types'
 
 interface QuantityAdjustModalProps {
   isOpen: boolean
-  item: any
+  item: Item
   onClose: () => void
   onSuccess: () => void
 }
@@ -60,8 +61,9 @@ export function QuantityAdjustModal({ isOpen, item, onClose, onSuccess }: Quanti
       }
 
       onSuccess()
-    } catch (error: any) {
-      setError(error.message || 'An error occurred')
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'An error occurred'
+      setError(message)
     } finally {
       setIsSubmitting(false)
     }

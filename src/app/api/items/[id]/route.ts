@@ -22,7 +22,7 @@ export async function GET(
     }
 
     return NextResponse.json(item)
-  } catch (error: any) {
+  } catch (error) {
     console.error('GET /api/items/[id] error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
@@ -63,7 +63,7 @@ export async function PATCH(
     const userName = `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.emailAddresses[0]?.emailAddress
 
     // Track what changed
-    const changes: any = {}
+    const changes: Record<string, unknown> = {}
     Object.keys(parsed.data).forEach((key) => {
       const typedKey = key as keyof typeof parsed.data
       if (oldItem[typedKey] !== parsed.data[typedKey]) {
@@ -82,7 +82,7 @@ export async function PATCH(
     })
 
     return NextResponse.json(updatedItem)
-  } catch (error: any) {
+  } catch (error) {
     console.error('PATCH /api/items/[id] error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
@@ -122,7 +122,7 @@ export async function DELETE(
     })
 
     return NextResponse.json({ message: 'Item deleted successfully' })
-  } catch (error: any) {
+  } catch (error) {
     console.error('DELETE /api/items/[id] error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
