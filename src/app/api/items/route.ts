@@ -1,13 +1,42 @@
 import { connectDB } from '@/lib/mangodb'
 import Item from '@/models/Item'
+import AuditLog from '@/models/AuditLog'
 import { ItemSchema } from '@/schemas/item'
 import { NextResponse } from 'next/server'
-import { auth } from '@clerk/nextjs/server'
+import { auth, clerkClient } from '@clerk/nextjs/server'
 
-export async function GET() {
-  await connectDB()
-  const items = await Item.find().sort({ createdAt: -1 })
-  return NextResponse.json(items)
+export async function GET(req: Request) {
+  try {
+    const { userId } = await auth()
+    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+    await connectDB()
+    
+    const { searchParams } = new URL(req.url)
+    const search = searchParams.get('search')
+    const category = searchParams.get('category')
+    const sortBy = searchParams.get('sortBy') || 'createdAt'
+    const sortOrder = searchParams.get('sortOrder') || 'desc'
+
+    let query: any = {}
+    
+    if (search) {
+      query.name = { $regex: search, $options: 'i' }
+    }
+    
+    if (category && category !== 'all') {
+      query.category = category
+    }
+
+    const sortOptions: any = {}
+    sortOptions[sortBy] = sortOrder === 'asc' ? 1 : -1
+
+    const items = await Item.find(query).sort(sortOptions)
+    return NextResponse.json(items)
+  } catch (error: any) {
+    console.error('GET /api/items error:', error)
+    return NextResponse.json({ error: 'Server error' }, { status: 500 })
+  }
 }
 
 export async function POST(req: Request) {
@@ -23,9 +52,26 @@ export async function POST(req: Request) {
 
     await connectDB()
     const newItem = await Item.create({ ...parsed.data, createdBy: userId })
-    return NextResponse.json(newItem)
+
+    // Get user info for audit log
+    const client = await clerkClient()
+    const user = await client.users.getUser(userId)
+    const userName = `${user.firstName || ''} ${user.lastName || ''}`.trim() || user.emailAddresses[0]?.emailAddress
+
+    // Create audit log
+    await AuditLog.create({
+      itemId: newItem._id,
+      itemName: newItem.name,
+      action: 'created',
+      userId,
+      userName,
+      newQuantity: newItem.quantity,
+      changes: parsed.data,
+    })
+
+    return NextResponse.json(newItem, { status: 201 })
   } catch (error: any) {
-    console.error(error)
+    console.error('POST /api/items error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
 }

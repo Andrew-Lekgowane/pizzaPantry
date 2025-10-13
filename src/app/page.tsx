@@ -38,7 +38,6 @@ export default async function Home() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl text-center">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
@@ -76,7 +75,6 @@ export default async function Home() {
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="w-full border-t border-gray-200 dark:border-gray-800 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-600 dark:text-gray-400">
           <p>Pizza Pantry - Inventory Management System</p>
