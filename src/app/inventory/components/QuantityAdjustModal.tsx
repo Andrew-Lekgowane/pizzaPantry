@@ -5,6 +5,7 @@ import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import type { Item } from '@/types'
+import { itemsApi } from '@/lib/api'
 
 interface QuantityAdjustModalProps {
   isOpen: boolean
@@ -48,18 +49,7 @@ export function QuantityAdjustModal({ isOpen, item, onClose, onSuccess }: Quanti
     setIsSubmitting(true)
 
     try {
-      const res = await fetch(`/api/items/${item._id}/adjust`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ delta: deltaNum, notes }),
-      })
-
-      const data = await res.json()
-
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to adjust quantity')
-      }
-
+      await itemsApi.adjustQuantity(item._id, deltaNum, notes)
       onSuccess()
     } catch (error) {
       const message = error instanceof Error ? error.message : 'An error occurred'

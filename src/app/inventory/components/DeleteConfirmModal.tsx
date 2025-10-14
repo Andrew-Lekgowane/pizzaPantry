@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Modal } from '@/components/ui/Modal'
 import { Button } from '@/components/ui/Button'
 import type { Item } from '@/types'
+import { itemsApi } from '@/lib/api'
 
 interface DeleteConfirmModalProps {
   isOpen: boolean
@@ -21,16 +22,7 @@ export function DeleteConfirmModal({ isOpen, item, onClose, onSuccess }: DeleteC
     setIsDeleting(true)
 
     try {
-      const res = await fetch(`/api/items/${item._id}`, {
-        method: 'DELETE',
-      })
-
-      const data = await res.json()
-
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to delete item')
-      }
-
+      await itemsApi.delete(item._id)
       onSuccess()
     } catch (error) {
       const message = error instanceof Error ? error.message : 'An error occurred'

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { ItemSchema } from '@/schemas/item'
 import type { Item, FormErrors } from '@/types'
+import { itemsApi } from '@/lib/api'
 
 interface ItemFormProps {
   isOpen: boolean
@@ -79,30 +80,10 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
         return
       }
 
-      const url = item ? `/api/items/${item._id}` : '/api/items'
-      const method = item ? 'PATCH' : 'POST'
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(validationResult.data),
-      })
-
-      const data = await res.json()
-
-      if (!res.ok) {
-        if (data.error && Array.isArray(data.error)) {
-          const errorMap: FormErrors = {}
-          data.error.forEach((err: { path?: string[]; message: string }) => {
-            if (err.path && err.path[0]) {
-              errorMap[err.path[0]] = err.message
-            }
-          })
-          setErrors(errorMap)
-        } else {
-          throw new Error(data.error || 'Failed to save item')
-        }
-        return
+      if (item) {
+        await itemsApi.update(item._id, validationResult.data)
+      } else {
+        await itemsApi.create(validationResult.data)
       }
 
       onSuccess()
