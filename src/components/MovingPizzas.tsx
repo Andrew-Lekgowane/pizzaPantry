@@ -17,7 +17,7 @@ export default function MovingPizzas() {
   const [pizzas, setPizzas] = useState<Pizza[]>([])
 
   useEffect(() => {
-    // Generate random pizzas
+  
     const newPizzas: Pizza[] = Array.from({ length: 8 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,

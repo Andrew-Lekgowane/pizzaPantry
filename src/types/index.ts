@@ -1,4 +1,4 @@
-// Item types
+
 export interface Item {
   _id: string
   name: string
@@ -13,7 +13,6 @@ export interface Item {
   updatedAt?: Date
 }
 
-// Audit log types
 export interface AuditLog {
   _id: string
   itemId: string
@@ -31,10 +30,8 @@ export interface AuditLog {
   updatedAt?: Date | string
 }
 
-// Form error types
-export type FormErrors = Record<string, string>
 
-// MongoDB query types
+export type FormErrors = Record<string, string>
 export interface ItemQuery {
   name?: { $regex: string; $options: string }
   category?: string

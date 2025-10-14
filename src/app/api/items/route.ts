@@ -18,6 +18,8 @@ export async function GET(req: Request) {
     const category = searchParams.get('category')
     const sortBy = searchParams.get('sortBy') || 'createdAt'
     const sortOrder = searchParams.get('sortOrder') || 'desc'
+    const page = parseInt(searchParams.get('page') || '1', 10)
+    const limit = parseInt(searchParams.get('limit') || '6', 10)
 
     const query: ItemQuery = {}
     
@@ -32,8 +34,21 @@ export async function GET(req: Request) {
     const sortOptions: SortOptions = {}
     sortOptions[sortBy] = sortOrder === 'asc' ? 1 : -1
 
-    const items = await Item.find(query).sort(sortOptions)
-    return NextResponse.json(items)
+    const skip = (page - 1) * limit
+    const [items, total] = await Promise.all([
+      Item.find(query).sort(sortOptions).skip(skip).limit(limit),
+      Item.countDocuments(query)
+    ])
+
+    return NextResponse.json({
+      items,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit)
+      }
+    })
   } catch (error) {
     console.error('GET /api/items error:', error)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
