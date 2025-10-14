@@ -3,6 +3,7 @@
 import { Modal } from '@/components/ui/Modal'
 import useSWR from 'swr'
 import type { Item, AuditLog } from '@/types'
+import { itemsApi } from '@/lib/api'
 
 interface AuditLogModalProps {
   isOpen: boolean
@@ -10,12 +11,10 @@ interface AuditLogModalProps {
   onClose: () => void
 }
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json())
-
 export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
   const { data: logs = [], isLoading } = useSWR(
-    isOpen ? `/api/items/${item._id}/audit` : null,
-    fetcher
+    isOpen ? ['audit', item._id] : null,
+    () => itemsApi.getAuditLogs(item._id)
   )
 
   const getActionLabel = (action: string) => {

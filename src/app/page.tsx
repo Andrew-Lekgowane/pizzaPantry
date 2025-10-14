@@ -1,13 +1,15 @@
 import { auth } from '@clerk/nextjs/server'
 import Link from 'next/link'
+import MovingPizzas from '@/components/MovingPizzas'
 
 export default async function Home() {
   const { userId } = await auth()
 
   return (
-    <div className="font-sans min-h-screen flex flex-col">
+    <div className="relative font-sans min-h-screen flex flex-col">
+      <MovingPizzas />
       {/* Header */}
-      <header className="w-full border-b border-gray-200 dark:border-gray-800">
+      <header className="relative z-10 w-full border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold">🍕 Pizza Pantry</h1>
           <nav className="flex gap-4">
@@ -38,7 +40,7 @@ export default async function Home() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+      <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl text-center">
           <h2 className="text-4xl sm:text-5xl font-bold mb-6">
             Welcome to Pizza Pantry
@@ -75,7 +77,7 @@ export default async function Home() {
         </div>
       </main>
 
-      <footer className="w-full border-t border-gray-200 dark:border-gray-800 py-6">
+      <footer className="relative z-10 w-full border-t border-gray-200 dark:border-gray-800 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-600 dark:text-gray-400">
           <p>Pizza Pantry - Inventory Management System</p>
         </div>
