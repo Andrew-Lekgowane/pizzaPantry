@@ -21,6 +21,7 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
     const labels: Record<string, string> = {
       created: '✨ Created',
       updated: '✏️ Updated',
+      viewed: '👁️ Viewed/No Changes',
       quantity_added: '📈 Stock Added',
       quantity_removed: '📉 Stock Removed',
       deleted: '🗑️ Deleted',
@@ -83,6 +84,10 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
                       <p className="italic">Note: {log.notes}</p>
                     )}
                   </>
+                ) : log.action === 'viewed' ? (
+                  <p className="text-gray-500 dark:text-gray-500 italic">
+                    Item was edited but no changes were made
+                  </p>
                 ) : log.changes && Object.keys(log.changes).length > 0 ? (
                   <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">
                     <p className="font-medium mb-1">Changes:</p>
@@ -99,6 +104,8 @@ export function AuditLogModal({ isOpen, item, onClose }: AuditLogModalProps) {
                   </div>
                 ) : log.action === 'created' && log.newQuantity !== undefined ? (
                   <p>Initial quantity: {log.newQuantity} {item.unit}</p>
+                ) : log.action === 'deleted' ? (
+                  <p className="text-red-600 dark:text-red-400">Item was deleted</p>
                 ) : null}
               </div>
             </div>

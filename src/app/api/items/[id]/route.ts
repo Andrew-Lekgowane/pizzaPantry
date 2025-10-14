@@ -71,14 +71,14 @@ export async function PATCH(
       }
     })
 
-    // Create audit log
+    // Always create audit log, even if nothing changed
     await AuditLog.create({
       itemId: updatedItem!._id,
       itemName: updatedItem!.name,
-      action: 'updated',
+      action: Object.keys(changes).length > 0 ? 'updated' : 'viewed',
       userId,
       userName,
-      changes,
+      changes: Object.keys(changes).length > 0 ? changes : undefined,
     })
 
     return NextResponse.json(updatedItem)

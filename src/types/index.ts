@@ -18,7 +18,7 @@ export interface AuditLog {
   _id: string
   itemId: string
   itemName: string
-  action: 'created' | 'updated' | 'deleted' | 'quantity_added' | 'quantity_removed'
+  action: 'created' | 'updated' | 'deleted' | 'quantity_added' | 'quantity_removed' | 'viewed'
   userId: string
   userName: string
   previousQuantity?: number
