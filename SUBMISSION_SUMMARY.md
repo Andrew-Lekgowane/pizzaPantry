@@ -75,9 +75,6 @@ cd pizzaPantry/pizza-pantry
 # 2. Install dependencies
 npm install
 
-# 3. Setup environment variables
-cp .env.example .env.local
-# Edit .env.local with your MongoDB URI and Clerk keys
 
 # 4. Run development server
 npm run dev

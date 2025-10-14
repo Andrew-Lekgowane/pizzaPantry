@@ -10,7 +10,6 @@ export default async function Home() {
   return (
     <div className="relative font-sans min-h-screen flex flex-col">
       <MovingPizzas />
-      {/* Header */}
       <header className="relative z-10 w-full border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold">🍕 Pizza Pantry</h1>

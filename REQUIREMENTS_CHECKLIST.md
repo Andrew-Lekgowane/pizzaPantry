@@ -14,6 +14,7 @@
 - [x] Sort by multiple fields (name, quantity, category, date)
 - [x] Sort order (ascending/descending)
 - [x] Empty state with helpful message
+
 - [x] Loading states
 - [x] Error handling with retry
 
@@ -43,7 +44,7 @@
 
 ### API Routes (Next.js Route Handlers)
 - [x] **CRUD Operations**
-  - [x] GET /api/items (list)
+
   - [x] POST /api/items (create)
   - [x] GET /api/items/[id] (read)
   - [x] PATCH /api/items/[id] (update)
@@ -89,6 +90,7 @@
 - [x] Client Components for interactivity (inventory)
 - [x] Optimistic UI updates
 - [x] Automatic revalidation
+
 
 #### Other Optimizations
 - [x] Code splitting (automatic with Next.js)
@@ -140,6 +142,7 @@
 - [x] API endpoints documented
 - [x] Known limitations noted
 - [x] Future improvements listed
+
 
 ### Commit History
 - [x] Multiple commits (not single dump)

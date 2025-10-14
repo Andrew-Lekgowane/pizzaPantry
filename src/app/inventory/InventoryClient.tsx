@@ -99,7 +99,6 @@ export function InventoryClient() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
       <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
@@ -118,7 +117,6 @@ export function InventoryClient() {
         </div>
       </header>
 
-      {/* Stats */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="mb-6">
           <Link href="/">
@@ -147,7 +145,6 @@ export function InventoryClient() {
         </div>
       </div>
 
-      {/* Filters */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-4">
@@ -200,7 +197,6 @@ export function InventoryClient() {
         </div>
       </div>
 
-      {/* Items Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
@@ -296,7 +292,6 @@ export function InventoryClient() {
         )}
       </div>
 
-      {/* Modals */}
       {isAddModalOpen && (
         <ItemForm
           isOpen={isAddModalOpen}
