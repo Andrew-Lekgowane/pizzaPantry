@@ -74,7 +74,7 @@ export default async function Home() {
           <div className="max-w-4xl w-full">
             <div className="text-center mb-12">
               <div className="inline-block bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 px-4 py-2 rounded-full text-sm font-medium mb-4">
-                ✓ You're logged in
+                ✓ You&apos;re logged in
               </div>
               <h2 className="text-4xl sm:text-5xl font-bold mb-4">
                 Welcome Back, {userName}! 👋
