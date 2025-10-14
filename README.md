@@ -10,6 +10,7 @@ A modern, full-featured inventory management web application built for pizza sho
 - **Quantity Adjustments**: Add or remove stock with audit trail
 - **Search & Filter**: Real-time search with category filtering
 - **Sorting**: Sort by name, quantity, category, or date
+- **Pagination**: Efficient pagination (6 items per page) for large inventories
 - **Audit Trail**: Complete history of all inventory changes
 - **Low Stock Alerts**: Visual indicators for items below reorder threshold
 - **Stock Statistics**: Dashboard with total items, low stock, out of stock, and total value
@@ -189,8 +190,9 @@ pizza-pantry/
 
 ### Items
 
-- `GET /api/items` - List items with search, filter, and sort
-  - Query params: `search`, `category`, `sortBy`, `sortOrder`
+- `GET /api/items` - List items with search, filter, sort, and pagination
+  - Query params: `search`, `category`, `sortBy`, `sortOrder`, `page`, `limit`
+  - Returns: `{ items: [], pagination: { page, limit, total, totalPages } }`
 - `POST /api/items` - Create new item
 - `GET /api/items/[id]` - Get single item
 - `PATCH /api/items/[id]` - Update item
@@ -257,12 +259,11 @@ pizza-pantry/
 
 ### Current Trade-offs
 
-1. **No Pagination**: Items list loads all items. Future: Add pagination for large datasets
-2. **No Image Upload**: Items don't have images. Future: Add Cloudinary/S3 integration
-3. **Simple Categories**: Free-text categories. Future: Predefined category management
-4. **No Multi-tenancy**: Single organization. Future: Add organization/team support
-5. **No Exports**: No CSV/PDF export. Future: Add report generation
-6. **No Notifications**: No email/SMS alerts. Future: Add notification system
+1. **No Image Upload**: Items don't have images. Future: Add Cloudinary/S3 integration
+2. **Simple Categories**: Free-text categories. Future: Predefined category management
+3. **No Multi-tenancy**: Single organization. Future: Add organization/team support
+4. **No Exports**: No CSV/PDF export. Future: Add report generation
+5. **No Notifications**: No email/SMS alerts. Future: Add notification system
 
 ### Potential Enhancements
 

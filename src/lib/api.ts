@@ -9,6 +9,8 @@ export const itemsApi = {
     category?: string
     sortBy?: string
     sortOrder?: 'asc' | 'desc'
+    page?: number
+    limit?: number
   }) => {
     const queryParams = new URLSearchParams(
       params as Record<string, string>
