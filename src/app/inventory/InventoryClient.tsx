@@ -42,7 +42,7 @@ export function InventoryClient() {
     if (!Array.isArray(items)) {
       return { total: 0, lowStock: 0, outOfStock: 0, totalValue: 0 }
     }
-    
+
     const total = items.length
     const outOfStock = items.filter((item: Item) => item.quantity === 0).length
     const lowStock = items.filter((item: Item) =>
@@ -237,6 +237,7 @@ export function InventoryClient() {
           </div>
         )}
 
+        {/* Pagination */}
         {pagination.total > 0 && (
           <div className="mt-8 flex items-center justify-center gap-2">
             <Button
@@ -246,14 +247,14 @@ export function InventoryClient() {
             >
               ← Previous
             </Button>
-            
+
             <div className="flex items-center gap-2">
               {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((pageNum) => {
-                const showPage = 
+                const showPage =
                   pageNum === 1 ||
                   pageNum === pagination.totalPages ||
                   (pageNum >= page - 1 && pageNum <= page + 1)
-                
+
                 if (!showPage) {
                   if (pageNum === page - 2 || pageNum === page + 2) {
                     return <span key={pageNum} className="px-2 text-gray-500">...</span>

@@ -91,27 +91,13 @@ if (!parsed.success) {
 ## API Design
 
 ### RESTful Endpoints
-- **GET /api/items**: List with pagination, search, filter, sort
+- **GET /api/items**: List with search, filter, sort
 - **POST /api/items**: Create new item
 - **GET /api/items/[id]**: Get single item
 - **PATCH /api/items/[id]**: Update item
 - **DELETE /api/items/[id]**: Delete item
 - **POST /api/items/[id]/adjust**: Adjust quantity
 - **GET /api/items/[id]/audit**: Get audit logs
-
-### Response Format
-```typescript
-// List endpoint returns pagination metadata
-{
-  items: Item[],
-  pagination: {
-    page: number,
-    limit: number,
-    total: number,
-    totalPages: number
-  }
-}
-```
 
 ### Error Handling
 - Consistent error responses with status codes
@@ -128,15 +114,11 @@ if (!parsed.success) {
 - SWR caches API responses
 - Reduces redundant network requests
 
-### 3. Pagination
-- 6 items per page reduces payload size
-- MongoDB skip/limit for efficient queries
-
-### 4. Optimistic Updates
+### 3. Optimistic Updates
 - UI updates immediately before API confirmation
 - Reverts on error
 
-### 5. Code Splitting
+### 4. Code Splitting
 - Next.js automatically splits code by route
 - Lazy loading of modals and components
 
@@ -212,64 +194,3 @@ if (!parsed.success) {
 - Barcode scanning
 - Recipe management
 - Supplier integration
-
-## Development Workflow
-
-### Local Development
-```bash
-npm run dev          # Start dev server
-npm run build        # Production build
-npm run lint         # Run ESLint
-```
-
-### Git Workflow
-- Feature branches from `master`
-- Descriptive commit messages
-- Pull requests for review
-- Squash merge to keep history clean
-
-### Deployment
-- Vercel for hosting (recommended)
-- Environment variables configured in dashboard
-- Automatic deployments on push to main
-- Preview deployments for PRs
-
-## Testing Strategy
-
-### Current
-- TypeScript type checking
-- Zod runtime validation
-- Manual testing
-
-### Recommended
-```bash
-# Unit tests
-npm test
-
-# E2E tests
-npm run test:e2e
-
-# Coverage
-npm run test:coverage
-```
-
-## Monitoring & Observability
-
-### Recommended Tools
-- **Sentry**: Error tracking
-- **Vercel Analytics**: Performance monitoring
-- **MongoDB Atlas**: Database monitoring
-- **Clerk Dashboard**: Auth analytics
-
-## Conclusion
-
-This project demonstrates a production-ready inventory management system with:
-- ✅ Secure authentication and authorization
-- ✅ Comprehensive input validation
-- ✅ RESTful API design
-- ✅ Efficient data fetching and caching
-- ✅ Accessible and responsive UI
-- ✅ Complete audit trail
-- ✅ Pagination for scalability
-
-The architecture is designed for maintainability, security, and performance while remaining simple enough to understand and extend.
