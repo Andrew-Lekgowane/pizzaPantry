@@ -42,6 +42,10 @@ export function InventoryClient() {
   const { data: categories = [] } = useSWR('/api/categories', fetcher)
 
   const stats = useMemo(() => {
+    if (!Array.isArray(items)) {
+      return { total: 0, lowStock: 0, outOfStock: 0, totalValue: 0 }
+    }
+    
     const total = items.length
     const outOfStock = items.filter((item: Item) => item.quantity === 0).length
     const lowStock = items.filter((item: Item) =>
@@ -124,7 +128,7 @@ export function InventoryClient() {
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
             >
               <option value="all">All Categories</option>
-              {categories.map((cat: string) => (
+              {Array.isArray(categories) && categories.map((cat: string) => (
                 <option key={cat} value={cat}>{cat}</option>
               ))}
             </select>
@@ -159,7 +163,7 @@ export function InventoryClient() {
               <p className="text-gray-600 dark:text-gray-400">Loading inventory...</p>
             </div>
           </div>
-        ) : items.length === 0 ? (
+        ) : !Array.isArray(items) || items.length === 0 ? (
           <div className="bg-white dark:bg-gray-800 rounded-lg p-12 text-center border border-gray-200 dark:border-gray-700">
             <div className="text-6xl mb-4">📦</div>
             <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
