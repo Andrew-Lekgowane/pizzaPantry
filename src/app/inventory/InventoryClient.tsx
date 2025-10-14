@@ -25,11 +25,16 @@ export function InventoryClient() {
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [sortBy, setSortBy] = useState('createdAt')
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc')
+  const [page, setPage] = useState(1)
+  const [limit] = useState(6)
 
-  const { data: items = [], error, isLoading, mutate } = useSWR(
-    ['items', search, categoryFilter, sortBy, sortOrder],
-    () => itemsApi.getAll({ search, category: categoryFilter, sortBy, sortOrder })
+  const { data, error, isLoading, mutate } = useSWR(
+    ['items', search, categoryFilter, sortBy, sortOrder, page, limit],
+    () => itemsApi.getAll({ search, category: categoryFilter, sortBy, sortOrder, page, limit })
   )
+
+  const items = data?.items || []
+  const pagination = data?.pagination || { page: 1, limit: 6, total: 0, totalPages: 0 }
 
   const { data: categories = [] } = useSWR('categories', categoriesApi.getAll)
 
@@ -57,6 +62,27 @@ export function InventoryClient() {
     setCategoryFilter('all')
     setSortBy('createdAt')
     setSortOrder('desc')
+    setPage(1)
+  }
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value)
+    setPage(1)
+  }
+
+  const handleCategoryChange = (value: string) => {
+    setCategoryFilter(value)
+    setPage(1)
+  }
+
+  const handleSortByChange = (value: string) => {
+    setSortBy(value)
+    setPage(1)
+  }
+
+  const handleSortOrderChange = (value: 'asc' | 'desc') => {
+    setSortOrder(value)
+    setPage(1)
   }
 
   if (error) {
@@ -73,7 +99,6 @@ export function InventoryClient() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Header */}
       <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
@@ -92,7 +117,6 @@ export function InventoryClient() {
         </div>
       </header>
 
-      {/* Stats */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="mb-6">
           <Link href="/">
@@ -121,7 +145,6 @@ export function InventoryClient() {
         </div>
       </div>
 
-      {/* Filters */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
         <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-4">
@@ -140,11 +163,11 @@ export function InventoryClient() {
             <Input
               placeholder="Search items..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
             />
             <select
               value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
+              onChange={(e) => handleCategoryChange(e.target.value)}
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
             >
               <option value="all">All Categories</option>
@@ -154,7 +177,7 @@ export function InventoryClient() {
             </select>
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
+              onChange={(e) => handleSortByChange(e.target.value)}
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
             >
               <option value="createdAt">Date Created</option>
@@ -164,7 +187,7 @@ export function InventoryClient() {
             </select>
             <select
               value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value as 'asc' | 'desc')}
+              onChange={(e) => handleSortOrderChange(e.target.value as 'asc' | 'desc')}
               className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
             >
               <option value="desc">Descending</option>
@@ -174,7 +197,6 @@ export function InventoryClient() {
         </div>
       </div>
 
-      {/* Items Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         {isLoading ? (
           <div className="flex items-center justify-center py-12">
@@ -214,9 +236,61 @@ export function InventoryClient() {
             ))}
           </div>
         )}
+
+        {pagination.total > 0 && (
+          <div className="mt-8 flex items-center justify-center gap-2">
+            <Button
+              variant="secondary"
+              onClick={() => setPage(page - 1)}
+              disabled={page === 1}
+            >
+              ← Previous
+            </Button>
+            
+            <div className="flex items-center gap-2">
+              {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((pageNum) => {
+                const showPage = 
+                  pageNum === 1 ||
+                  pageNum === pagination.totalPages ||
+                  (pageNum >= page - 1 && pageNum <= page + 1)
+                
+                if (!showPage) {
+                  if (pageNum === page - 2 || pageNum === page + 2) {
+                    return <span key={pageNum} className="px-2 text-gray-500">...</span>
+                  }
+                  return null
+                }
+
+                return (
+                  <Button
+                    key={pageNum}
+                    variant={pageNum === page ? 'primary' : 'secondary'}
+                    onClick={() => setPage(pageNum)}
+                    className="min-w-[40px]"
+                  >
+                    {pageNum}
+                  </Button>
+                )
+              })}
+            </div>
+
+            <Button
+              variant="secondary"
+              onClick={() => setPage(page + 1)}
+              disabled={page === pagination.totalPages}
+            >
+              Next →
+            </Button>
+          </div>
+        )}
+
+        {pagination.total > 0 && (
+          <div className="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
+            Showing {((page - 1) * limit) + 1} to {Math.min(page * limit, pagination.total)} of {pagination.total} items
+          </div>
+        )}
       </div>
 
-      {/* Modals */}
       {isAddModalOpen && (
         <ItemForm
           isOpen={isAddModalOpen}

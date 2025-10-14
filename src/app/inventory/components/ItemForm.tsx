@@ -55,7 +55,6 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
     setIsSubmitting(true)
 
     try {
-      // Prepare data for validation
       const dataToValidate = {
         name: formData.name.trim(),
         category: formData.category.trim(),
@@ -65,7 +64,6 @@ export function ItemForm({ isOpen, item, onClose, onSuccess }: ItemFormProps) {
         costPrice: formData.costPrice === '' ? 0 : Number(formData.costPrice),
       }
 
-      // Client-side validation
       const validationResult = ItemSchema.safeParse(dataToValidate)
       
       if (!validationResult.success) {
